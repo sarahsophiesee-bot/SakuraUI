@@ -1,4 +1,4 @@
-[JNKIE-CONFIGURATION.md](https://github.com/user-attachments/files/28723890/JNKIE-CONFIGURATION.md)
+[JNKIE-CONFIGURATION.md](https://github.com/user-attachments/files/28724023/JNKIE-CONFIGURATION.md)
 # Sakura UI + Jnkie Configuration
 
 Last updated: June 8, 2026
@@ -23,9 +23,9 @@ Sakura.Callbacks.OnSuccess = function()
 end
 
 Sakura:LaunchJunkie({
-    Service = "Hello",
-    Identifier = 1,
-    Provider = "cz",
+    Service = "YOUR_KEY_SERVICE",
+    Identifier = "YOUR_IDENTIFIER",
+    Provider = "YOUR_PROVIDER",
 })
 ```
 
@@ -42,9 +42,9 @@ URL, and validates entered or stored keys through `Junkie.check_key`.
 
 ```lua
 Sakura:LaunchJunkie({
-    Service = "Hello",
-    Identifier = 1,
-    Provider = "cz",
+    Service = "YOUR_KEY_SERVICE",
+    Identifier = "YOUR_IDENTIFIER",
+    Provider = "YOUR_PROVIDER",
 })
 ```
 
@@ -52,7 +52,7 @@ Sakura:LaunchJunkie({
 | --- | --- | --- | --- |
 | `Service` | string | Yes | Exact service value expected by your Jnkie dashboard and loader. |
 | `Identifier` | string or number | Yes | Unique loader or script identifier. The SDK sends it as a string. |
-| `Provider` | string | Yes | Provider used to generate the Get Key URL, such as `cz` or another configured provider name. |
+| `Provider` | string | Yes | Provider name used to generate the Get Key URL. |
 
 All three values must belong to the same Jnkie configuration. Incorrect values
 can result in `SERVICE_MISMATCH`, `SERVICE_NOT_FOUND`, or another invalid-key
@@ -82,7 +82,7 @@ Sakura.Links = {
 }
 
 Sakura.Storage = {
-    FileName = "SakuraKey_Hello",
+    FileName = "SakuraKey_YOUR_SERVICE",
     Remember = true,
     AutoLoad = true,
 }
@@ -116,9 +116,9 @@ Sakura.Callbacks.OnClose = function()
 end
 
 Sakura:LaunchJunkie({
-    Service = "Hello",
-    Identifier = 1,
-    Provider = "cz",
+    Service = "YOUR_KEY_SERVICE",
+    Identifier = "YOUR_IDENTIFIER",
+    Provider = "YOUR_PROVIDER",
 })
 ```
 
@@ -185,12 +185,12 @@ local Sakura = getgenv().SakuraUI
 
 Sakura.Options.Keyless = false
 Sakura.Options.KeylessUI = true
-Sakura.Storage.FileName = "SakuraKey_Hello"
+Sakura.Storage.FileName = "SakuraKey_YOUR_KEY_SERVICE"
 
 Sakura:LaunchJunkie({
-    Service = "Hello",
-    Identifier = 1,
-    Provider = "cz",
+    Service = "YOUR_KEY_SERVICE",
+    Identifier = "YOUR_IDENTIFIER",
+    Provider = "YOUR_PROVIDER",
 })
 ```
 
@@ -201,12 +201,12 @@ local Sakura = getgenv().SakuraUI
 
 Sakura.Options.Keyless = nil
 Sakura.Options.KeylessUI = true
-Sakura.Storage.FileName = "SakuraKey_HelloCopy"
+Sakura.Storage.FileName = "SakuraKey_YOUR_KEYLESS_SERVICE"
 
 Sakura:LaunchJunkie({
-    Service = "Hello-copy",
-    Identifier = 1,
-    Provider = "cz",
+    Service = "YOUR_KEYLESS_SERVICE",
+    Identifier = "YOUR_IDENTIFIER",
+    Provider = "YOUR_PROVIDER",
 })
 ```
 
@@ -223,9 +223,9 @@ Sakura.Callbacks.OnSuccess = function()
 end
 
 Sakura:LaunchJunkie({
-    Service = "Hello-copy",
-    Identifier = 1,
-    Provider = "cz",
+    Service = "YOUR_KEYLESS_SERVICE",
+    Identifier = "YOUR_IDENTIFIER",
+    Provider = "YOUR_PROVIDER",
 })
 ```
 
@@ -269,7 +269,7 @@ Changing the theme preset updates `Subtitle`, `Tagline`, and, when
 Example path:
 
 ```text
-SakuraUI/SakuraKey_Hello.txt
+SakuraUI/SakuraKey_YOUR_SERVICE.txt
 ```
 
 A temporary network failure does not delete the saved key. Sakura only removes
@@ -451,7 +451,7 @@ local link, err = Junkie.get_key_link()
 You may override the provider for a single call:
 
 ```lua
-local link, err = Junkie.get_key_link("AnotherProvider")
+local link, err = Junkie.get_key_link("YOUR_PROVIDER")
 ```
 
 Possible library-level errors:
@@ -465,7 +465,7 @@ Possible library-level errors:
 ### load_script
 
 ```lua
-Junkie.script_id = 123
+Junkie.script_id = "YOUR_SCRIPT_ID"
 Junkie.load_script()
 ```
 
@@ -497,133 +497,7 @@ from `OnSuccess`.
 
 Unknown backend codes are displayed through the returned `message` or raw code.
 
-## 16. Jnkie Dashboard: Services
-
-These values are configured in the Jnkie dashboard or through its REST API:
-
-| Field | Type or limit | Description |
-| --- | --- | --- |
-| `name` | string, 1-100 | Service name. |
-| `description` | string, max. 500 | Optional description. |
-| `is_premium` | boolean | Marks the service as premium. |
-| `slug` | string, 3-50 | URL identifier using letters, numbers, `-`, or `_`. |
-| `keyless_mode` | boolean | Enables keyless access for the service. |
-| `keyless_weekdays` | integer[] | Keyless weekdays, Monday `0` through Sunday `6`. |
-
-Example:
-
-```json
-{
-  "name": "Hello-copy",
-  "description": "Keyless test service",
-  "is_premium": false,
-  "slug": "hello-copy",
-  "keyless_mode": true,
-  "keyless_weekdays": []
-}
-```
-
-## 17. Jnkie Dashboard: Providers
-
-| Field | Type or limit | Description |
-| --- | --- | --- |
-| `name` | string, 2-100 | Provider name. |
-| `service_id` | integer or null | Optional fixed service assignment. |
-| `key_valid_minutes` | 5-525960 | Default generated-key lifetime. |
-| `user_select_mode` | boolean | Allows users to select provider or checkpoint options. |
-| `user_select_required` | 1-50 | Number of required selections. |
-| `user_select_allow_duplicates` | boolean | Allows duplicate selections. |
-| `user_time_selection_enabled` | boolean | Allows users to select a key lifetime. |
-| `user_time_selection_options` | object[] or null | Lifetime choices configured in the dashboard. |
-| `one_time_use` | boolean | Makes generated keys single-use. |
-| `expiry_on_first_use` | boolean | Starts expiration on first use. |
-| `hwid_limit` | 1-100 | Maximum number of bound HWIDs. |
-| `streak_enabled` | boolean | Enables streak bonuses. |
-| `streak_bonus_minutes_per_day` | 1-1440 | Bonus minutes per streak day. |
-| `streak_max_bonus_hours` | 1-168 | Maximum streak bonus. |
-| `is_active` | boolean | Enables or disables the provider when updating it. |
-
-According to Jnkie, `one_time_use` and `expiry_on_first_use` must not both be
-enabled.
-
-## 18. Jnkie Dashboard/API: Key Properties
-
-| Field | Type or limit | Description |
-| --- | --- | --- |
-| `provider_id` | integer | Required provider used for generation. |
-| `service_id` | integer or null | Optional service assignment. |
-| `key_name` | string or null, max. 255 | Internal key name. |
-| `validity_minutes` | integer or null | Lifetime; `0` or `null` means unlimited. |
-| `expires_at` | ISO-8601 or null | Explicit expiration date when updating a key. |
-| `hwid` | string or null | Pre-binds one HWID. |
-| `hwids` | string[] | Pre-binds or replaces multiple HWIDs. |
-| `discord_id` | 17-19 digits or null | Associates a Discord user. |
-| `is_premium` | boolean | Creates or marks a premium key. |
-| `one_time_use` | boolean | Allows one successful use. |
-| `expiry_on_first_use` | boolean | Starts expiration after first use. |
-| `no_hwid` | boolean | Disables HWID enforcement. |
-| `hwid_limit` | integer or null, max. 100 | `0` or `null` means unlimited. |
-| `is_invalidated` | boolean | Revokes the key when updating it. |
-
-Batch generation additionally supports:
-
-```text
-amount: 1 to 100
-```
-
-## 19. Jnkie Runtime Variables
-
-After the official Jnkie script runs successfully, these global values may be
-available:
-
-| Variable | Type | Description |
-| --- | --- | --- |
-| `JD_IS_PREMIUM` | boolean | Whether the validated key is premium. |
-| `JD_EXPIRES_AT` | number | Expiration time as a Unix timestamp. |
-| `JD_DISCORD_ID` | string | Associated Discord ID. |
-| `JD_DISCORD_USERNAME` | string | Associated Discord username. |
-| `JD_CREATED_AT` | number | Creation time as a Unix timestamp. |
-| `JD_REASON` | string | Usually `"Key validation"` or `"Keyless"`. |
-
-Example:
-
-```lua
-if getgenv().JD_IS_PREMIUM then
-    print("Premium features enabled")
-end
-
-local expiresAt = getgenv().JD_EXPIRES_AT
-if type(expiresAt) == "number" then
-    print("Remaining seconds:", math.max(0, expiresAt - os.time()))
-end
-```
-
-## 20. Runtime State Used by Sakura
-
-| Variable | Description |
-| --- | --- |
-| `getgenv().SCRIPT_KEY` | Contains the validated key or `"KEYLESS"` after success. |
-| `getgenv().SakuraUI` | References the loaded Sakura API table. |
-| `getgenv().SakuraUILoaded` | Indicates whether the Sakura UI is considered loaded. |
-| `getgenv().SakuraClosed` | Becomes `true` when the UI is explicitly closed. |
-
-Do not prefill `SCRIPT_KEY` with an unvalidated key. `LaunchJunkie` validates an
-existing value against the configured service before trusting it.
-
-## 21. Security
-
-- Never include a Jnkie REST API bearer token in a Roblox loader.
-- REST API credentials belong only on a protected server.
-- A public Roblox loader should only use `library.lua`, the service,
-  identifier, provider, and user-entered key.
-- Only set `getgenv().SCRIPT_KEY` after successful validation.
-- Prefer the official Jnkie download flow or another protected loader for the
-  actual script payload.
-- Use a different `Sakura.Storage.FileName` for each service.
-- Do not force `Keyless = true` unless bypassing dashboard detection is
-  intentional.
-
-## 22. Troubleshooting
+## 16. Troubleshooting
 
 ### The Get Key button does not return a URL
 
@@ -657,7 +531,7 @@ Check:
 4. Service and identifier values match.
 5. Jnkie is reachable.
 
-## 23. Official Sources
+## 17. Official Sources
 
 - Jnkie External Loader:
   https://docs.jnkie.com/roblox-sdk/external-loader
